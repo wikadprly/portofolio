@@ -43,17 +43,26 @@ export default function App() {
 
   useEffect(() => {
     document.title = meta.title
+    const url = `${window.location.origin}${pathname}`
     const selectors: Array<[string, string]> = [
       ['meta[name="description"]', meta.description],
       ['meta[property="og:title"]', meta.title],
       ['meta[property="og:description"]', meta.description],
+      ['meta[property="og:url"]', url],
       ['meta[name="twitter:title"]', meta.title],
       ['meta[name="twitter:description"]', meta.description],
+      ['link[rel="canonical"]', url],
     ]
     for (const [selector, content] of selectors) {
-      document.querySelector(selector)?.setAttribute('content', content)
+      const element = document.querySelector(selector)
+      if (!element) continue
+      if (element.tagName.toLowerCase() === 'link') {
+        element.setAttribute('href', content)
+      } else {
+        element.setAttribute('content', content)
+      }
     }
-  }, [meta])
+  }, [meta, pathname])
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })

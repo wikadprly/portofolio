@@ -163,6 +163,42 @@ export const projects: Project[] = [
         alt: 'Halaman utama TomatoAI untuk memulai klasifikasi kematangan tomat',
       },
     ],
+    demoUrl: 'https://tomatoai-tomat.netlify.app/',
+  },
+  {
+    id: 'raksa-ai',
+    name: 'Raksa AI',
+    subtitle: 'Chatbot Keamanan Siber dengan RAG',
+    status: 'Proyek kelompok akademik',
+    description:
+      'Asisten keamanan siber berbasis RAG yang menjawab pertanyaan dari dokumen keamanan dengan sitasi, dilengkapi alat pemeriksaan web, phishing, dan password.',
+    technologies: [
+      'Python',
+      'FastAPI',
+      'ChromaDB',
+      'Sentence Transformers',
+      'Gemini / Ollama',
+      'JavaScript',
+    ],
+    type: 'Proyek Kelompok Akademik',
+    category: 'AI / Machine Learning',
+    code: 'RA',
+    tone: 'navy',
+    background:
+      'Informasi keamanan siber sering tersebar di banyak sumber dan hasil pemeriksaan tool mentah sulit diterjemahkan menjadi tindakan. Raksa AI dikembangkan sebagai aplikasi web yang membantu memeriksa isu keamanan dasar sekaligus menjelaskan hasilnya dalam bahasa Indonesia.',
+    objectives: [
+      'Menyediakan chatbot RAG yang menjawab pertanyaan keamanan siber dengan sitasi sumber',
+      'Menyediakan alat pemeriksaan website, analisis URL phishing, dan pengecekan kekuatan password',
+      'Menghasilkan laporan hasil pemeriksaan yang dapat diunduh',
+      'Menerapkan praktik pengembangan aman seperti validasi input, SSRF guard, dan pembatasan akses',
+    ],
+    role:
+      'Proyek ini dikerjakan bersama tim beranggotakan tiga orang untuk mata kuliah Ethical Hacking. Saya berkontribusi dalam pengembangan dan pengujian fitur aplikasi.',
+    implementation:
+      'Backend dibangun dengan FastAPI dan SQLite, dengan ChromaDB serta sentence-transformers untuk retrieval dokumen pada alur RAG. Frontend menggunakan HTML, CSS, dan JavaScript. Aplikasi mendukung LLM Gemini atau Ollama, serta mode offline berbasis potongan dokumen saat LLM tidak aktif.',
+    challenges:
+      'Tantangannya adalah menjaga jawaban RAG tetap relevan dan bersitasi, sekaligus menangani batasan seperti false positive/negative pada analisis phishing dan pemeriksaan header. Fitur keamanan aplikasi juga perlu dirancang agar tidak membuka risiko baru, misalnya lewat validasi URL dan pemrosesan password di sisi browser.',
+    demoUrl: 'https://raksa-ai-5tmh.onrender.com',
   },
   {
     id: 'reconnaissance',
