@@ -15,7 +15,7 @@ import type { ExperienceItem } from '@/types'
  */
 export const workExperience: ExperienceItem[] = [
   {
-    period: 'Sep 2026 — Sekarang',
+    period: 'Sep 2026 — Nov 2026',
     role: 'Tutor / Pengajar Privat',
     org: 'Mandiri',
     text: 'Mengajar materi sesuai kebutuhan dan kurikulum siswa, menyusun bahan belajar yang mudah dipahami, serta mendampingi proses evaluasi belajar.',

@@ -1,8 +1,5 @@
 import portrait from '@/assets/foto-wika.jpg'
-import { organizationalExperience } from '@/data/experience'
-import { profile } from '@/data/profile'
-import { projects } from '@/data/projects'
-import { skillGroups } from '@/data/skills'
+import { useSiteContent } from '@/context/useSiteContent'
 import { Button } from '@/components/Button'
 import { ContactCTA } from '@/components/ContactCTA'
 import { Eyebrow } from '@/components/Eyebrow'
@@ -15,6 +12,10 @@ import { Title } from '@/components/Title'
 const marqueeItems = ['React', 'Next.js', 'TypeScript', 'Laravel', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'Python', 'Git']
 
 export function Home() {
+  const { content } = useSiteContent()
+  const { profile, projects, skillGroups, organizationalExperience, education } = content
+  const educationItem = education[0]
+
   return (
     <>
       <section className="hero container">
@@ -56,10 +57,10 @@ export function Home() {
       </div>
 
       <section className="portfolio-strip container" aria-label="Ringkasan profil" data-reveal>
-        <div><span>Pendidikan</span><strong>D3 Teknik Informatika</strong></div>
-        <div><span>Institusi</span><strong>Politeknik Negeri Semarang</strong></div>
+        <div><span>Pendidikan</span><strong>{educationItem?.degree}</strong></div>
+        <div><span>Institusi</span><strong>{educationItem?.institution}</strong></div>
         <div><span>Minat</span><strong>Teknologi & digital</strong></div>
-        <div><span>Domisili</span><strong>Cilacap · Semarang</strong></div>
+        <div><span>Domisili</span><strong>{profile.origin} · {profile.studyLocation}</strong></div>
       </section>
 
       <section className="section container">
@@ -74,15 +75,15 @@ export function Home() {
           <div className="about-copy" data-reveal>
             <Eyebrow>Tentang saya</Eyebrow>
             <Title>Mengenal lebih jauh.</Title>
-            <p className="lead">Saya menempuh pendidikan D3 Teknik Informatika di Politeknik Negeri Semarang.</p>
+            <p className="lead">Saya menempuh pendidikan {educationItem?.degree} di {educationItem?.institution}.</p>
             <p>Selama berkuliah, saya terlibat dalam proyek akademik, kegiatan organisasi, dan pengembangan kemampuan di bidang teknologi. Saya menikmati kesempatan mencoba hal baru, bertukar ide, dan mengembangkan sesuatu bersama orang lain.</p>
             <Button variant="text" icon="arrow" to="/about">Selengkapnya tentang saya</Button>
           </div>
           <div className="quick-facts" data-reveal>
-            <div><span>Pendidikan</span><strong>D3 Teknik Informatika</strong></div>
-            <div><span>Institusi</span><strong>Politeknik Negeri Semarang</strong></div>
+            <div><span>Pendidikan</span><strong>{educationItem?.degree}</strong></div>
+            <div><span>Institusi</span><strong>{educationItem?.institution}</strong></div>
             <div><span>Minat</span><strong>Teknologi & digital</strong></div>
-            <div><span>Domisili</span><strong>Cilacap (asal) · Semarang (kuliah)</strong></div>
+            <div><span>Domisili</span><strong>{profile.origin} (asal) · {profile.studyLocation} (kuliah)</strong></div>
           </div>
         </div>
       </section>

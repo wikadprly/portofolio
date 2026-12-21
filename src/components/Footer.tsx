@@ -1,14 +1,17 @@
 import { Link } from 'react-router-dom'
 import { navItems } from '@/data/navigation'
-import { profile } from '@/data/profile'
+import { useSiteContent } from '@/context/useSiteContent'
 
 export function Footer() {
+  const { content } = useSiteContent()
+  const { profile } = content
+
   return (
     <footer>
       <div className="footer-main container">
         <div>
           <Link className="brand footer-brand" to="/">Wikadprly<span>.</span></Link>
-          <p>Exploring technology, building ideas.<br />Cilacap, Jawa Tengah & Semarang, Indonesia.</p>
+          <p>{profile.tagline}<br />{profile.origin} & {profile.studyLocation}.</p>
         </div>
         <div className="footer-nav">
           <span>Jelajahi</span>

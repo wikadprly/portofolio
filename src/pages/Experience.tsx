@@ -1,16 +1,19 @@
+import { useMemo } from 'react'
 import type { ExperienceItem } from '@/types'
-import { organizationalExperience, workExperience } from '@/data/experience'
+import { useSiteContent } from '@/context/useSiteContent'
 import { Eyebrow } from '@/components/Eyebrow'
 import { Icon } from '@/components/Icon'
 import { PageHeader } from '@/components/PageHeader'
 import { Title } from '@/components/Title'
 
-const groups: Array<{ label: string; items: ExperienceItem[] }> = [
-  { label: 'Pekerjaan & magang', items: workExperience },
-  { label: 'Organisasi & kepanitiaan', items: organizationalExperience },
-].filter((group) => group.items.length > 0)
-
 export function Experience() {
+  const { content } = useSiteContent()
+
+  const groups = useMemo<Array<{ label: string; items: ExperienceItem[] }>>(() => [
+    { label: 'Pekerjaan & magang', items: content.workExperience },
+    { label: 'Organisasi & kepanitiaan', items: content.organizationalExperience },
+  ].filter((group) => group.items.length > 0), [content])
+
   return (
     <>
       <PageHeader

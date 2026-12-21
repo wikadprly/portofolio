@@ -1,5 +1,5 @@
 import portrait from '@/assets/foto-wika.jpg'
-import { profile } from '@/data/profile'
+import { useSiteContent } from '@/context/useSiteContent'
 import { Eyebrow } from '@/components/Eyebrow'
 import { SectionHeading } from '@/components/SectionHeading'
 import { Title } from '@/components/Title'
@@ -19,6 +19,10 @@ const interests = [
 ]
 
 export function About() {
+  const { content } = useSiteContent()
+  const { profile, education } = content
+  const educationItem = education[0]
+
   return (
     <>
       <section className="container profile-section">
@@ -32,8 +36,8 @@ export function About() {
           <Title as="h1">Mari Terhubung & Berkolaborasi.</Title>
 
           <p className="lead" style={{ textAlign: 'justify' }}>
-            Saya Wika Dwi Aprilia, saat ini sedang menempuh pendidikan
-            D3 Teknik Informatika di Politeknik Negeri Semarang.
+            Saya {profile.name}, saat ini sedang menempuh pendidikan
+            {educationItem?.degree} di {educationItem?.institution}.
           </p>
 
           <p style={{ textAlign: 'justify' }}>
@@ -59,10 +63,10 @@ export function About() {
           </p>
 
           <dl className="profile-data">
-            <div><dt>Nama</dt><dd>Wika Dwi Aprilia</dd></div>
-            <div><dt>Domisili</dt><dd>{profile.origin} (asal) · Semarang (kuliah)</dd></div>
-            <div><dt>Pendidikan</dt><dd>D3 Teknik Informatika</dd></div>
-            <div><dt>Institusi</dt><dd>Politeknik Negeri Semarang</dd></div>
+            <div><dt>Nama</dt><dd>{profile.name}</dd></div>
+            <div><dt>Domisili</dt><dd>{profile.origin} (asal) · {profile.studyLocation} (kuliah)</dd></div>
+            <div><dt>Pendidikan</dt><dd>{educationItem?.degree}</dd></div>
+            <div><dt>Institusi</dt><dd>{educationItem?.institution}</dd></div>
           </dl>
         </div>
       </section>
@@ -75,23 +79,16 @@ export function About() {
           </div>
 
           <div className="education-timeline">
-            <article>
-              <span>2023 — Sekarang</span>
-              <div>
-                <Title as="h3">D3 Teknik Informatika</Title>
-                <p>Politeknik Negeri Semarang</p>
-                <small>Semarang, Indonesia</small>
-              </div>
-            </article>
-
-            <article>
-              <span>2020 — 2023</span>
-              <div>
-                <Title as="h3">MIPA</Title>
-                <p>SMA Negeri 1 Sampang</p>
-                <small>Sampang, Cilacap</small>
-              </div>
-            </article>
+            {education.map((item) => (
+              <article key={`${item.period}-${item.degree}`}>
+                <span>{item.period}</span>
+                <div>
+                  <Title as="h3">{item.degree}</Title>
+                  <p>{item.institution}</p>
+                  <small>{item.location}</small>
+                </div>
+              </article>
+            ))}
 
             <p>
               Selama perkuliahan, saya mempelajari berbagai dasar di bidang

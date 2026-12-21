@@ -73,3 +73,40 @@ export type SkillGroup = {
   icon: IconName
   items: string[]
 }
+
+export type EducationItem = {
+  period: string
+  degree: string
+  institution: string
+  location: string
+}
+
+export type Profile = {
+  name: string
+  role: string
+  tagline: string
+  email: string
+  origin: string
+  studyLocation: string
+  cvUrl: string
+  github: string
+  linkedin: string
+  instagram: string
+  instagramHandle: string
+}
+
+export type MetaEntry = {
+  title: string
+  description: string
+}
+
+export type SiteContent = {
+  profile: Profile
+  pageMeta: Record<string, MetaEntry>
+  education: EducationItem[]
+  projects: Project[]
+  skillGroups: SkillGroup[]
+  certifications: Certification[]
+  workExperience: ExperienceItem[]
+  organizationalExperience: ExperienceItem[]
+}

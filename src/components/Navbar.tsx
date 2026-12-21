@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { navItems } from '@/data/navigation'
-import { profile } from '@/data/profile'
+import { useSiteContent } from '@/context/useSiteContent'
 import { Icon } from '@/components/Icon'
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
+  const { content } = useSiteContent()
+  const { profile } = content
 
   useEffect(() => {
     if (!open) return

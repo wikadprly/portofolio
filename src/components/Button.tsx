@@ -13,9 +13,10 @@ type ButtonProps = {
   download?: boolean
   external?: boolean
   type?: 'button' | 'submit'
+  disabled?: boolean
 }
 
-export function Button({ children, variant = 'primary', icon, onClick, to, href, download, external, type = 'button' }: ButtonProps) {
+export function Button({ children, variant = 'primary', icon, onClick, to, href, download, external, type = 'button', disabled }: ButtonProps) {
   const content = <>{children}{icon && <Icon name={icon} size={16} />}</>
   if (to) {
     return <Link className={`button ${variant}`} to={to}>{content}</Link>
@@ -33,5 +34,5 @@ export function Button({ children, variant = 'primary', icon, onClick, to, href,
       </a>
     )
   }
-  return <button className={`button ${variant}`} onClick={onClick} type={type}>{content}</button>
+  return <button className={`button ${variant}`} onClick={onClick} type={type} disabled={disabled}>{content}</button>
 }

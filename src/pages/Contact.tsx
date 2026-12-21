@@ -4,9 +4,7 @@ import { Button } from '@/components/Button'
 import { Eyebrow } from '@/components/Eyebrow'
 import { Icon } from '@/components/Icon'
 import { Title } from '@/components/Title'
-import { profile } from '@/data/profile'
-
-const contactEmail = profile.email
+import { useSiteContent } from '@/context/useSiteContent'
 
 type Field = 'name' | 'email' | 'subject' | 'message'
 type Errors = Partial<Record<Field, string>>
@@ -27,6 +25,9 @@ const validate = (data: FormData): Errors => {
 }
 
 export function Contact() {
+  const { content } = useSiteContent()
+  const { profile } = content
+  const contactEmail = profile.email
   const [sent, setSent] = useState(false)
   const [errors, setErrors] = useState<Errors>({})
 

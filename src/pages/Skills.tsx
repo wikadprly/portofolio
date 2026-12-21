@@ -1,5 +1,4 @@
-import { certifications } from '@/data/certifications'
-import { skillGroups } from '@/data/skills'
+import { useSiteContent } from '@/context/useSiteContent'
 import { Button } from '@/components/Button'
 import { Icon } from '@/components/Icon'
 import { PageHeader } from '@/components/PageHeader'
@@ -7,6 +6,9 @@ import { SectionHeading } from '@/components/SectionHeading'
 import { Title } from '@/components/Title'
 
 export function Skills() {
+  const { content } = useSiteContent()
+  const { certifications, skillGroups } = content
+
   return (
     <>
       <PageHeader

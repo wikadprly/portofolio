@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { Route, Routes, useLocation, useParams } from 'react-router-dom'
-import { pageMeta } from '@/data/metadata'
-import { projects } from '@/data/projects'
+import { useSiteContent } from '@/context/useSiteContent'
 import { Footer } from '@/components/Footer'
 import { Navbar } from '@/components/Navbar'
+import { Admin } from '@/pages/Admin'
 import { About } from '@/pages/About'
 import { Contact } from '@/pages/Contact'
 import { Experience } from '@/pages/Experience'
@@ -15,31 +15,33 @@ import { Skills } from '@/pages/Skills'
 
 function ProjectRoute() {
   const { id } = useParams()
-  const project = projects.find(item => item.id === id)
+  const { content } = useSiteContent()
+  const project = content.projects.find(item => item.id === id)
   if (!project) return <NotFound />
   return <ProjectDetail project={project} />
 }
 
 export default function App() {
   const { pathname } = useLocation()
+  const { content } = useSiteContent()
   const mainRef = useRef<HTMLElement>(null)
   const progressRef = useRef<HTMLDivElement>(null)
   const firstRender = useRef(true)
 
   const project = useMemo(() => {
     const match = pathname.match(/^\/projects\/([^/]+)$/)
-    return match ? projects.find(item => item.id === decodeURIComponent(match[1])) : undefined
-  }, [pathname])
+    return match ? content.projects.find(item => item.id === decodeURIComponent(match[1])) : undefined
+  }, [content.projects, pathname])
 
   const meta = useMemo(() => {
     if (project) {
       return {
-        title: `${project.name} — Wika Dwi Aprilia`,
+        title: `${project.name} — ${content.profile.name}`,
         description: project.description,
       }
     }
-    return pageMeta[pathname] ?? pageMeta['*']
-  }, [pathname, project])
+    return content.pageMeta[pathname] ?? content.pageMeta['*']
+  }, [content.pageMeta, content.profile.name, pathname, project])
 
   useEffect(() => {
     document.title = meta.title
@@ -143,6 +145,7 @@ export default function App() {
           <Route path="/experience" element={<Experience />} />
           <Route path="/skills" element={<Skills />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/wikaprivat" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
