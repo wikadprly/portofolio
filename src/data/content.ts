@@ -37,3 +37,30 @@ export const defaultContent: SiteContent = {
   workExperience,
   organizationalExperience,
 }
+
+function normalizeEducation(value: unknown): EducationItem[] {
+  if (!Array.isArray(value)) return defaultContent.education
+  return value.map((item) => {
+    const raw = item as Partial<EducationItem> & { program?: string }
+    return {
+      period: raw.period ?? '',
+      degree: raw.degree ?? raw.program ?? '',
+      institution: raw.institution ?? '',
+      location: raw.location ?? '',
+    }
+  })
+}
+
+export function normalizeContent(remote: Partial<SiteContent> | null | undefined): SiteContent {
+  if (!remote) return defaultContent
+  return {
+    profile: { ...defaultContent.profile, ...remote.profile },
+    pageMeta: { ...defaultContent.pageMeta, ...remote.pageMeta },
+    education: normalizeEducation(remote.education),
+    projects: Array.isArray(remote.projects) ? remote.projects : defaultContent.projects,
+    skillGroups: Array.isArray(remote.skillGroups) ? remote.skillGroups : defaultContent.skillGroups,
+    certifications: Array.isArray(remote.certifications) ? remote.certifications : defaultContent.certifications,
+    workExperience: Array.isArray(remote.workExperience) ? remote.workExperience : defaultContent.workExperience,
+    organizationalExperience: Array.isArray(remote.organizationalExperience) ? remote.organizationalExperience : defaultContent.organizationalExperience,
+  }
+}

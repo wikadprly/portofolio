@@ -39,24 +39,28 @@ Buka [http://localhost:3000](http://localhost:3000). Port dapat diubah lewat var
 | `/experience` | Pengalaman |
 | `/skills` | Keahlian |
 | `/contact` | Kontak |
+| `/wikaprivat` | Area admin CMS |
 | `*` | 404 |
 
 ## Struktur
 
 ```
 src/
+├── api/         # klien HTTP ke Neon Function wikaadmin
 ├── assets/      # gambar (foto profil)
 ├── components/  # komponen bersama
-├── data/        # konten: proyek, pengalaman, keahlian, navigasi, metadata
-├── pages/       # halaman per rute
-├── styles/      # design token, core, home, pages, responsive
+├── context/     # store konten publik + ContentProvider
+├── data/        # konten default: proyek, pengalaman, keahlian, navigasi, metadata
+├── pages/       # halaman per rute (termasuk Admin)
+├── styles/      # design token, core, home, pages, responsive, admin
+├── utils/       # generator PDF portofolio
 ├── types.ts     # tipe domain
 ├── App.tsx      # definisi rute
 ├── main.tsx     # entrypoint React
 └── index.css    # impor stylesheet
 ```
 
-Konten teks (proyek, pengalaman, keahlian) diubah di `src/data/`, bukan di dalam komponen.
+Konten default (proyek, pengalaman, keahlian) ada di `src/data/`; konten publik diambil dari Neon Function `wikaadmin` dan dapat diubah lewat `/wikaprivat`.
 
 ## Deployment
 
@@ -69,13 +73,7 @@ Hasil build statis ada di `dist/`. Karena memakai `BrowserRouter`, hosting perlu
 
 ## Domain & SEO
 
-Repo ini memakai `https://wika-portfolio.example.com` sebagai **placeholder** domain di `index.html` (canonical, `og:url`, `og:image`, Twitter Card), `public/robots.txt`, dan `public/sitemap.xml`.
-
-Setelah deploy, ganti semuanya sekaligus:
-
-```bash
-grep -rl wika-portfolio.example.com --exclude-dir=node_modules . | xargs sed -i 's|https://wika-portfolio.example.com|https://domain-anda.com|g'
-```
+Domain publik untuk canonical, `og:url`, `og:image`, Twitter Card, `public/robots.txt`, dan `public/sitemap.xml` adalah `https://www.wikadprly.my.id`.
 
 Kartu pratinjau sosial ada di `public/og-image.png` (1200×630).
 

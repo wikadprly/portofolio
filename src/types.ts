@@ -1,25 +1,30 @@
-export type IconName =
-  | 'arrow'
-  | 'arrowDown'
-  | 'briefcase'
-  | 'calendar'
-  | 'check'
-  | 'chevron'
-  | 'code'
-  | 'external'
-  | 'github'
-  | 'graduation'
-  | 'instagram'
-  | 'layers'
-  | 'linkedin'
-  | 'location'
-  | 'mail'
-  | 'menu'
-  | 'spark'
-  | 'target'
-  | 'x'
+export const ICON_NAMES = [
+  'arrow',
+  'arrowDown',
+  'briefcase',
+  'calendar',
+  'check',
+  'chevron',
+  'code',
+  'external',
+  'github',
+  'graduation',
+  'instagram',
+  'layers',
+  'linkedin',
+  'location',
+  'mail',
+  'menu',
+  'spark',
+  'target',
+  'x',
+] as const
 
-export type ProjectTone = 'blue' | 'navy' | 'sage' | 'steel' | 'sand' | 'powder'
+export type IconName = (typeof ICON_NAMES)[number]
+
+export const PROJECT_TONES = ['blue', 'navy', 'sage', 'steel', 'sand', 'powder'] as const
+
+export type ProjectTone = (typeof PROJECT_TONES)[number]
 
 export type ProjectScreenshot = {
   src: string

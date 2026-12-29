@@ -14,9 +14,24 @@ import { Button } from '@/components/Button'
 import { Eyebrow } from '@/components/Eyebrow'
 import { Title } from '@/components/Title'
 import { useSiteContent } from '@/context/useSiteContent'
-import { defaultContent } from '@/data/content'
-import type { SiteContent } from '@/types'
+import { normalizeContent } from '@/data/content'
+import { ICON_NAMES, PROJECT_TONES } from '@/types'
+import type { IconName, ProjectTone, SiteContent } from '@/types'
 import { downloadPortfolioPdf } from '@/utils/portfolioPdf'
+
+const validateDraft = (value: SiteContent): string | null => {
+  if (!value.profile.name.trim()) return 'Nama profil wajib diisi.'
+  const ids = value.projects.map(project => project.id.trim())
+  if (ids.some(id => !id)) return 'ID proyek wajib diisi.'
+  if (new Set(ids).size !== ids.length) return 'ID proyek harus unik.'
+  if (value.projects.some(project => !(PROJECT_TONES as readonly string[]).includes(project.tone))) {
+    return 'Tone proyek tidak valid.'
+  }
+  if (value.skillGroups.some(group => !(ICON_NAMES as readonly string[]).includes(group.icon))) {
+    return 'Icon grup keahlian tidak valid.'
+  }
+  return null
+}
 
 const sections = [
   { key: 'profile', label: 'Profil' },
@@ -37,7 +52,7 @@ export function Admin() {
   const [token, setTokenState] = useState<string | null>(() => getToken())
   const [checking, setChecking] = useState(true)
   const [authorized, setAuthorized] = useState(false)
-  const [username, setUsername] = useState('wdplryy')
+  const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [draft, setDraft] = useState<SiteContent | null>(null)
   const [section, setSection] = useState<SectionKey>('profile')
@@ -91,7 +106,7 @@ export function Admin() {
     getAdminContent(token)
       .then((data) => {
         if (!active || !data.content) return
-        setDraft({ ...defaultContent, ...data.content } as SiteContent)
+        setDraft(normalizeContent(data.content))
       })
       .catch((cause: unknown) => {
         if (active) setError(cause instanceof Error ? cause.message : 'Konten gagal dimuat.')
@@ -118,7 +133,11 @@ export function Admin() {
     setSectionValue('education', draft.education.map((item, i) => (i === index ? { ...item, [field]: value } : item)))
   }
 
-  const updateProject = (index: number, field: keyof SiteContent['projects'][number], value: string | string[] | SiteContent['projects'][number]['screenshots']) => {
+  const updateProject = (
+    index: number,
+    field: keyof SiteContent['projects'][number],
+    value: string | string[] | SiteContent['projects'][number]['screenshots'] | SiteContent['projects'][number]['links'],
+  ) => {
     if (!draft) return
     setSectionValue('projects', draft.projects.map((item, i) => (i === index ? { ...item, [field]: value } : item)))
   }
@@ -204,7 +223,7 @@ export function Admin() {
               <label>Kategori<input value={item.category} onChange={e => updateProject(index, 'category', e.target.value)} /></label>
               <label>Status<input value={item.status} onChange={e => updateProject(index, 'status', e.target.value)} /></label>
               <label>Kode<input value={item.code} onChange={e => updateProject(index, 'code', e.target.value)} /></label>
-              <label>Tone<input value={item.tone} onChange={e => updateProject(index, 'tone', e.target.value)} /></label>
+              <label>Tone<select value={item.tone} onChange={e => updateProject(index, 'tone', e.target.value as ProjectTone)}>{PROJECT_TONES.map(tone => <option key={tone} value={tone}>{tone}</option>)}</select></label>
               <label>Repository URL<input value={item.repositoryUrl ?? ''} onChange={e => updateProject(index, 'repositoryUrl', e.target.value)} /></label>
               <label>Demo URL<input value={item.demoUrl ?? ''} onChange={e => updateProject(index, 'demoUrl', e.target.value)} /></label>
             </div>
@@ -215,6 +234,44 @@ export function Admin() {
             <label>Tantangan/Pembelajaran<textarea value={item.challenges} onChange={e => updateProject(index, 'challenges', e.target.value)} rows={3} /></label>
             <label>Teknologi (pisahkan dengan koma)<input value={item.technologies.join(', ')} onChange={e => updateProject(index, 'technologies', e.target.value.split(',').map(s => s.trim()).filter(Boolean))} /></label>
             <label>Tujuan (satu per baris)<textarea value={item.objectives.join('\n')} onChange={e => updateProject(index, 'objectives', e.target.value.split('\n').map(s => s.trim()).filter(Boolean))} rows={4} /></label>
+            <div className="admin-subsection">
+              <h4>Tangkapan layar</h4>
+              {(item.screenshots ?? []).map((shot, shotIndex) => (
+                <div key={shotIndex} className="admin-inline">
+                  <input value={shot.src} placeholder="/projects/.../beranda.png" onChange={e => {
+                    const next = [...(item.screenshots ?? [])]
+                    next[shotIndex] = { ...shot, src: e.target.value }
+                    updateProject(index, 'screenshots', next)
+                  }} />
+                  <input value={shot.alt} placeholder="Deskripsi gambar" onChange={e => {
+                    const next = [...(item.screenshots ?? [])]
+                    next[shotIndex] = { ...shot, alt: e.target.value }
+                    updateProject(index, 'screenshots', next)
+                  }} />
+                  <button type="button" className="admin-remove" onClick={() => updateProject(index, 'screenshots', (item.screenshots ?? []).filter((_, i) => i !== shotIndex))}>Hapus</button>
+                </div>
+              ))}
+              <button type="button" className="admin-add" onClick={() => updateProject(index, 'screenshots', [...(item.screenshots ?? []), { src: '', alt: '' }])}>+ Tambah tangkapan layar</button>
+            </div>
+            <div className="admin-subsection">
+              <h4>Tautan tambahan</h4>
+              {(item.links ?? []).map((link, linkIndex) => (
+                <div key={linkIndex} className="admin-inline">
+                  <input value={link.label} placeholder="Label" onChange={e => {
+                    const next = [...(item.links ?? [])]
+                    next[linkIndex] = { ...link, label: e.target.value }
+                    updateProject(index, 'links', next)
+                  }} />
+                  <input value={link.href} placeholder="https://..." onChange={e => {
+                    const next = [...(item.links ?? [])]
+                    next[linkIndex] = { ...link, href: e.target.value }
+                    updateProject(index, 'links', next)
+                  }} />
+                  <button type="button" className="admin-remove" onClick={() => updateProject(index, 'links', (item.links ?? []).filter((_, i) => i !== linkIndex))}>Hapus</button>
+                </div>
+              ))}
+              <button type="button" className="admin-add" onClick={() => updateProject(index, 'links', [...(item.links ?? []), { label: '', href: '' }])}>+ Tambah tautan</button>
+            </div>
           </article>
         ))}
         <button type="button" className="admin-add" onClick={() => setSectionValue('projects', [...draft.projects, { id: '', name: '', subtitle: '', description: '', technologies: [], type: '', category: '', status: '', code: '', tone: 'blue', background: '', objectives: [], role: '', implementation: '', challenges: '' }])}>+ Tambah proyek</button>
@@ -228,7 +285,7 @@ export function Admin() {
             <div className="admin-card-head"><h3>Grup {index + 1}</h3><button type="button" className="admin-remove" onClick={() => setSectionValue('skillGroups', draft.skillGroups.filter((_, i) => i !== index))}>Hapus</button></div>
             <div className="admin-fields">
               <label>Judul<input value={item.title} onChange={e => updateSkillGroup(index, 'title', e.target.value)} /></label>
-              <label>Icon<input value={item.icon} onChange={e => updateSkillGroup(index, 'icon', e.target.value)} /></label>
+              <label>Icon<select value={item.icon} onChange={e => updateSkillGroup(index, 'icon', e.target.value as IconName)}>{ICON_NAMES.map(icon => <option key={icon} value={icon}>{icon}</option>)}</select></label>
             </div>
             <label>Item (pisahkan dengan koma)<input value={item.items.join(', ')} onChange={e => updateSkillGroup(index, 'items', e.target.value.split(',').map(s => s.trim()).filter(Boolean))} /></label>
           </article>
@@ -300,6 +357,12 @@ export function Admin() {
 
   const handleSave = async () => {
     if (!draft || !token) return
+    const validationError = validateDraft(draft)
+    if (validationError) {
+      setError(validationError)
+      setStatus('')
+      return
+    }
     setBusy(true)
     setError('')
     setStatus('')
