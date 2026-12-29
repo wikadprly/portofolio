@@ -33,21 +33,21 @@ export function About() {
 
         <div className="profile-copy" data-reveal>
           <Eyebrow>Tentang Saya</Eyebrow>
-          <Title as="h1">Mari Terhubung & Berkolaborasi.</Title>
+          <Title as="h1">Perkenalan diri.</Title>
 
-          <p className="lead" style={{ textAlign: 'justify' }}>
+          <p className="lead">
             Saya {profile.name}, saat ini sedang menempuh pendidikan
             {educationItem?.degree} di {educationItem?.institution}.
           </p>
 
-          <p style={{ textAlign: 'justify' }}>
+          <p>
             Saya tertarik pada bagaimana teknologi dapat digunakan untuk
             menyelesaikan berbagai kebutuhan. Ketertarikan tersebut saya
             eksplorasi melalui perkuliahan dan berbagai proyek, mulai dari
             pengembangan aplikasi web hingga penerapan kecerdasan buatan.
           </p>
 
-          <p style={{ textAlign: 'justify' }}>
+          <p>
             Di luar bidang akademik, saya aktif dalam organisasi kampus
             dan memiliki pengalaman sebagai tentor privat. Pengalaman
             tersebut mempertemukan saya dengan berbagai orang dan situasi,
@@ -56,7 +56,7 @@ export function About() {
             yang mudah dipahami.
           </p>
 
-          <p style={{ textAlign: 'justify' }}>
+          <p>
             Saya masih menikmati proses mencoba berbagai hal dan belum
             membatasi diri pada satu bidang tertentu. Ada banyak hal
             menarik di dunia teknologi yang ingin saya pelajari lebih jauh.

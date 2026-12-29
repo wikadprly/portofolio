@@ -4,9 +4,9 @@ import { Icon } from '@/components/Icon'
 import { ProjectVisual } from '@/components/ProjectVisual'
 import { Title } from '@/components/Title'
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, reveal = true }: { project: Project; reveal?: boolean }) {
   return (
-    <article className="project-card" data-reveal>
+    <article className="project-card" data-reveal={reveal ? '' : undefined}>
       <ProjectVisual project={project} />
       <div className="project-card-body">
         <span className="meta">{project.type}</span>

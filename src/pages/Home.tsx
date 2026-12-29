@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import portrait from '@/assets/foto-wika.jpg'
 import { useSiteContent } from '@/context/useSiteContent'
 import { Button } from '@/components/Button'
@@ -15,6 +16,10 @@ export function Home() {
   const { content } = useSiteContent()
   const { profile, projects, skillGroups, organizationalExperience, education } = content
   const educationItem = education[0]
+  const featuredProjects = [
+    ...projects.filter(project => project.id === 'cahaya-cargo'),
+    ...projects.filter(project => project.id !== 'cahaya-cargo').slice(0, 2),
+  ]
 
   return (
     <>
@@ -56,17 +61,14 @@ export function Home() {
         </div>
       </div>
 
-      <section className="portfolio-strip container" aria-label="Ringkasan profil" data-reveal>
-        <div><span>Pendidikan</span><strong>{educationItem?.degree}</strong></div>
-        <div><span>Institusi</span><strong>{educationItem?.institution}</strong></div>
-        <div><span>Minat</span><strong>Teknologi & digital</strong></div>
-        <div><span>Domisili</span><strong>{profile.origin} · {profile.studyLocation}</strong></div>
-      </section>
-
       <section className="section container">
         <SectionHeading eyebrow="Proyek pilihan" title="Beberapa hal yang sedang dan pernah saya kerjakan." text="Dikerjakan sendiri, bersama tim, atau sebagai bagian dari kegiatan akademik." action={<Button variant="text" icon="arrow" to="/projects">Lihat semua proyek</Button>} />
-        <div className="featured-grid">
-          {projects.slice(0, 3).map(project => <ProjectCard key={project.id} project={project} />)}
+        <div className="stacking-cards">
+          {featuredProjects.map((project, index) => (
+            <div className="stack-item" key={project.id} style={{ '--stack-index': index } as CSSProperties}>
+              <ProjectCard project={project} reveal={false} />
+            </div>
+          ))}
         </div>
       </section>
 
